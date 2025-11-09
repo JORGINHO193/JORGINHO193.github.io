@@ -1,0 +1,63 @@
+:root{
+  --bg:#0b0b0b;
+  --panel:#1f1f1f;
+  --muted:#bfbfbf;
+  --white:#ffffff;
+  --accent:#2b2b2b;
+  --success:#2ecc71;
+  --danger:#e74c3c;
+}
+
+*{box-sizing:border-box;font-family: "Segoe UI", Roboto, Arial, sans-serif}
+body{margin:0;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased}
+.top{padding:16px 20px;text-align:center}
+.top h1{margin:0;font-size:20px;letter-spacing:1px}
+.top .subtitle{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+.container{
+  display:flex;
+  gap:18px;
+  padding:20px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* left form */
+.left{flex:0 0 360px}
+.card{background:var(--panel);padding:16px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.5)}
+.card h2{margin-top:0}
+.card label{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+.card input[type="text"], .card input[type="number"], .card input[type="search"]{
+  width:100%;padding:10px;margin-top:6px;border-radius:6px;border:1px solid #2b2b2b;background:#111;color:var(--white);
+}
+
+.actions{display:flex;gap:8px;margin-top:14px}
+.btn{display:inline-block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--white);background:var(--accent);border:none;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #333;color:var(--muted)}
+.btn.primary{background:#0d6efd}
+.btn.small{font-size:12px;padding:6px 8px;border-radius:4px}
+.msgs{margin-bottom:8px}
+.msg{padding:8px;border-radius:6px;margin-bottom:6px;font-size:13px}
+.msg.success{background:rgba(46,204,113,0.12);color:var(--success);border:1px solid rgba(46,204,113,0.18)}
+.msg.warning{background:rgba(241,196,15,0.08);color:#f1c40f}
+.msg.danger{background:rgba(231,76,60,0.08);color:var(--danger)}
+
+/* right table */
+.right{flex:1}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.toolbar input[type="search"]{flex:1;padding:8px;border-radius:6px;border:1px solid #2b2b2b;background:#111;color:var(--white)}
+.table{width:100%;border-collapse:collapse}
+.table th, .table td{padding:10px;border-bottom:1px solid #171717;text-align:left;font-size:14px}
+.table thead th{background:var(--accent);color:var(--white);font-weight:600}
+.actions-td{display:flex;gap:6px;align-items:center}
+.actions-td a.small{color:var(--muted);text-decoration:none;padding:6px}
+.actions-td button.small{background:var(--danger);border:none;color:white;padding:6px;border-radius:4px;cursor:pointer}
+
+.bottom{text-align:center;padding:12px;color:var(--muted);font-size:13px;margin-top:20px}
+
+/* responsive */
+@media (max-width:900px){
+  .container{flex-direction:column;padding:12px}
+  .left{width:100%}
+  .right{width:100%}
+}

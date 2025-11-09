@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K7 Scouting - Modern</title>
+<style>
+  /* ----------------- FUENTES Y RESET ----------------- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: url('https://pbs.twimg.com/media/FDNTq0VXEAApjNi.jpg:large') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ----------------- HEADER ----------------- */
+  header {
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  }
+
+  header h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+  }
+
+  header .subtitle {
+    color: #ccc;
+    font-size: 1rem;
+  }
+
+  /* ----------------- MAIN ----------------- */
+  main.container {
+    flex: 1;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  section {
+    flex: 1;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    border-radius: 12px;
+    overflow: auto;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+    color: #fff;
+  }
+
+  /* ----------------- FORM ----------------- */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="search"] {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+
+  input::placeholder {
+    color: #888;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn.primary {
+    background-color: #1e90ff;
+    color: #fff;
+  }
+
+  .btn.primary:hover {
+    background-color: #1c86ee;
+  }
+
+  .btn.ghost {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+  }
+
+  .btn.ghost:hover {
+    background: #fff;
+    color: #000;
+  }
+
+  .btn.danger {
+    background: #ff4d4d;
+    color: #fff;
+  }
+
+  .btn.danger:hover {
+    background: #e60000;
+  }
+
+  /* ----------------- TABLE ----------------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: rgba(0,0,0,0.5);
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: left;
+  }
+
+  th {
+    background: #222;
+  }
+
+  tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+  }
+
+  tr:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  .actions-td a, .actions-td button {
+    margin-right: 5px;
+  }
+
+  /* ----------------- FOOTER ----------------- */
+  footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.8);
+    box-shadow: 0 -4px 6px rgba(0,0,0,0.3);
+    font-size: 0.9rem;
+    color: #ccc;
+  }
+
+  /* ----------------- MENSAJES ----------------- */
+  .msgs {
+    margin-bottom: 10px;
+  }
+
+  .msg {
+    padding: 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+  }
+
+  .msg.success { background: #28a745; color: #fff; }
+  .msg.error { background: #dc3545; color: #fff; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚽ K7 Football Agency</h1>
+  <p class="subtitle">Scouting de Jugadores</p>
+</header>
+
+<main class="container">
+
+  <section class="left">
+    <div class="card">
+      <h2>Registrar jugador</h2>
+      <!-- Mensajes -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="msgs">
+            {% for cat, msg in messages %}
+              <div class="msg {{cat}}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('index') }}">
+        <input type="text" name="nombre" placeholder="Nombre *" required>
+        <input type="number" name="edad" min="1" placeholder="Edad">
+        <input type="text" name="posicion" placeholder="Posición">
+        <input type="text" name="nacionalidad" placeholder="Nacionalidad">
+        <input type="text" name="club" placeholder="Club">
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Agregar</button>
+          <a class="btn ghost" href="{{ url_for('export_csv') }}">Exportar CSV</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="card">
+      <div class="toolbar">
+        <form method="get" action="{{ url_for('index') }}">
+          <input type="search" name="q" placeholder="Buscar por nombre o club..." value="{{ q or '' }}">
+          <button class="btn primary" type="submit">Buscar</button>
+          <a class="btn ghost" href="{{ url_for('index') }}">Limpiar</a>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Edad</th><th>Posición</th><th>Nacionalidad</th><th>Club</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for j in jugadores %}
+            <tr>
+              <td>{{ j[0] }}</td>
+              <td>{{ j[1] }}</td>
+              <td>{{ j[2] or ''}}</td>
+              <td>{{ j[3] or ''}}</td>
+              <td>{{ j[4] or ''}}</td>
+              <td>{{ j[5] or ''}}</td>
+              <td class="actions-td">
+                <a class="small" href="{{ url_for('edit', jugador_id=j[0]) }}">Editar</a>
+                <form method="post" action="{{ url_for('delete', jugador_id=j[0]) }}" onsubmit="return confirm('Eliminar jugador?')" style="display:inline">
+                  <button class="small danger" type="submit">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" style="text-align:center">No hay jugadores registrados</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  K7 Football Agency · Sistema de Scouting
+</footer>
+
+</body>
+</html>
